@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Vocabulary</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#f3f6fb;
+ color:#17243a;
+}
+.container {max-width:650px;margin:auto}
+h1{text-align:center;color:#1769aa}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.tab{
+ padding:12px 18px;border:0;border-radius:10px;
+ background:white;font-weight:bold;white-space:nowrap
+}
+.tab.active{background:#1675c5;color:white}
+input{
+ width:100%;padding:14px;border:1px solid #ccd5e0;
+ border-radius:10px;font-size:16px;margin:10px 0
+}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{
+ padding:16px 12px;border:1px solid #d5dce5;
+ border-radius:10px;background:white;font-size:15px;
+ text-align:left;cursor:pointer
+}
+.word:active{background:#dceeff}
+.navigation{display:flex;gap:10px;margin-top:20px}
+.navigation button{
+ flex:1;padding:14px;border:0;border-radius:10px;
+ background:#1675c5;color:white;font-size:15px
+}
+
+/* FULL SCREEN TRANSLATION */
+#popup{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#ffffff;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+#popup.show{display:flex}
+#close{
+ position:absolute;
+ top:18px;
+ right:20px;
+ width:48px;
+ height:48px;
+ border:0;
+ border-radius:50%;
+ background:#f0f2f5;
+ color:#222;
+ font-size:32px;
+ cursor:pointer;
+}
+#bigTranslation {
+  font-size: clamp(55px, 13vw, 100px);
+  font-weight: 900;
+  color: #1769aa;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  padding: 20px;
+}
+
+
+#bigPronunciation{font-size:clamp(24px,6vw,42px);font-weight:700;color:#52657d;text-align:center;margin-top:18px;line-height:1.35}
+#popupContent{width:100%;max-width:900px;text-align:center}
+#popupLabel{font-size:16px;color:#68778b;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>📚 English Vocabulary</h1>
+<p style="text-align:center">Қазақша сөзді басып, аудармасын көр!</p>
+
+<div class="tabs" id="tabs"></div>
+<input id="search" placeholder="🔎 Қазақша сөзді іздеу...">
+
+<h3 id="section">1a сөздері</h3>
+<div class="words" id="words"></div>
+
+<div class="navigation">
+<button onclick="changeTab(-1)">← Алдыңғы</button>
+<button onclick="changeTab(1)">Келесі →</button>
+</div>
+</div>
+
+<!-- Толық экран аударма -->
+<div id="popup">
+<button id="close" onclick="closePopup()">×</button>
+<div id="popupContent"><div id="popupLabel">Транскрипция</div><div id="bigTranslation"></div></div>
+</div>
+
+<script>
+const data = {
+"1a":[
+["Бір нәрседен құралу", "be made up of", "би мэйд ап ав"],
+["Тәрбиелеу", "bring up", "бринг ап"],
+["Жасуша", "cell", "сэл"],
+["Сипаттама", "characteristic", "кэрактэристик"],
+["Хромосома", "chromosome", "кроумасоум"],
+["Пікірталас", "debate", "дабэйт"],
+["Дамыту", "develop", "дивэлап"],
+["Қызмет", "function", "фангкшан"],
+["Ген", "gene", "джин"],
+["Гендік өңдеу", "gene editing", "джин эдатинг"],
+["Мұрагер болу", "inherit", "инхэрат"],
+["Беріліп отыру", "be passed on", "би пэст ан"],
+["Алдын алу", "prevent", "привэнт"],
+["Жою", "remove", "римув"],
+["Дұрысы мен бұрысы", "rights and wrongs", "райтс анд ронгз"],
+["Триллион", "trillion", "трилйан"],
+["Туылмаған сәби", "unborn child", "анборн чайлд"]
+],
+"1b":[
+["Өзгеріс", "alteration", "олтэрэйшан"],
+["Баба", "ancestor", "энсэстэр"],
+["Қан тамыры", "blood vessel", "блад вэсал"],
+["Клон", "clone", "клоун"],
+["Тәжірибелер жүргізу", "conduct experiments", "кандакт икспэрамантс"],
+["Алыс туыс", "distant relative", "дистант рэлатив"],
+["Ішкі", "domestic", "дамэстик"],
+["Тыныш, әрекетсіз", "dormant", "дормант"],
+["Эмбрион", "embryo", "эмбриоу"],
+["Эволюция", "evolution", "эвалушан"],
+["Қазу", "excavate", "экскавэйт"],
+["Генетикалық карта", "genetic map", "джанэтик мэп"],
+["Жұмыртқадан шығу", "hatch", "хэч"],
+["Әсерлі", "impressive", "импрэсив"],
+["Серпіліс жасау", "make a breakthrough", "мэйк а брэйксру"],
+["Органикалық материал", "organic material", "оргэник матириал"],
+["Палеонтолог", "palaeontologist", "palaeontologist"],
+["Қайтадан қосу", "reactivate", "риэктавэйт"],
+["Қашықтағы", "remote", "римоут"],
+["Кері өзгерту", "reverse", "ривэрс"],
+["Жандандыру", "revive", "ривайв"],
+["Бір жерді аралау", "roam", "роум"],
+["Жамбас сүйегі", "thigh bone", "сай боун"]
+],
+"1c":[
+["Анекдот", "anecdote", "энакдоут"],
+["Миллиард", "billion", "билйан"],
+["Ми сканерлеу", "brain scan", "брэйн скэн"],
+["Дем алу", "breathe", "бриз"],
+["Туындау, шығу", "come from", "кам фрам"],
+["Ойлап табу", "come up with", "кам ап уиз"],
+["Данышпан", "genius", "джинйас"],
+["Түсінік, ұғым", "image", "имадж"],
+["Ақыл-ой", "mental", "мэнтал"],
+["Жалған ақпарат", "misinformation", "мисинфэрмэйшан"],
+["Қате түсіну", "misunderstand", "мисандэрстэнд"],
+["Миф", "myth", "мис"],
+["Мифтерді жоққа шығарушы", "myth-buster", "мис-бастэр"],
+["Нейрон", "neuron", "нуран"],
+["Бақылау", "observe", "абзэрв"],
+["Кенеттен", "out of the blue", "аут ав за блу"],
+["Физикалық", "physical", "физикал"],
+["Қайталау", "repeat", "рипит"],
+["Ресурстар", "resources", "рисорсиз"],
+["Бөлу", "separate", "сэпэрэйт"],
+["Қиналу", "struggle", "страгал"],
+["Теория", "theory", "сири"],
+["Дауыс беру", "vote", "воут"],
+["Кең", "widely", "уайдли"]
+],
+"1d":[
+["Марапаттау", "award", "ауорд"],
+["Азамат", "citizen", "ситазан"],
+["Көрсету", "demonstrate", "дэманстрэйт"],
+["Ақыр соңында", "eventually", "ивэнчауали"],
+["Ойлап табу", "invent", "инвэнт"],
+["Өнертапқыш", "inventor", "инвэнтэр"],
+["Дәріс", "lecture", "лэкчэр"],
+["Қарапайым", "modest", "мадаст"],
+["Кеңсе қызметкері", "office clerk", "офис клэрк"],
+["Физик", "physicist", "физисист"],
+["Тану", "recognise", "рэкагнайз"]
+],
+"1e":[
+["... ретінде танылу", "be known as", "би ноун эз"],
+["Қосу", "add", "эд"],
+["Браузер", "browser", "браузэр"],
+["Есептеу", "calculate", "кэлкйалэйт"],
+["Ойлап табу, әзірлеу", "come up with sth", "кам ап уиз sth"],
+["Әдетте", "commonly", "каманли"],
+["Жаратылыс", "creation", "криэйшан"],
+["Ұрпақ", "generation", "джэнэрэйшан"],
+["Бару", "go-to", "гоу-ту"],
+["Бастапқы", "initial", "инишал"],
+["Рыцарь", "knight", "найт"],
+["Ірі, көлемді", "massive", "мэсив"],
+["Елестету", "picture", "пикчэр"],
+["Қызмет", "service", "сэрвас"],
+["Қалыпты нәрсе ретінде қабылдау", "take sth for granted", "тэйк sth фор грэнтад"],
+["Бейім болу", "tend to", "тэнд ту"]
+],
+"1f":[
+["Калорияны тұтыну", "calorie intake", "кэлэри интэйк"],
+["Ажырату", "distinguish", "дистинггуиш"],
+["Әсеріне ұшырау", "exposure", "икспоужэр"],
+["Фактор", "factor", "фэктэр"],
+["Жыныс", "gender", "джэндэр"],
+["Генетикалық", "genetically", "джанэтикли"],
+["Мұрагерлік", "inherited", "инхэратид"],
+["Ана тілі", "native language", "нэйтив лэнггуадж"],
+["Ұрпақ", "offspring", "офспринг"],
+["Берілу", "pass down", "пэс даун"],
+["Ішінара", "partly", "партли"],
+["Ажырату", "tell apart", "тэл апарт"],
+["Белгі, ерекшелік", "trait", "трэйт"]
+],
+"Language in Use 1":[
+["Шақыру", "bring about", "бринг абаут"],
+["Өмірге қайтару", "bring back to life", "бринг бэк ту лайф"],
+["Айрықша баса айту", "bring out", "бринг аут"],
+["Тәрбиелеу", "bring up", "бринг ап"],
+["Соқтығысу", "come across", "кам акрос"],
+["Науқастанып қалу", "come down with", "кам даун уиз"],
+["Ойлап шығару", "come up with", "кам ап уиз"],
+["Тарихта қалу", "go down in history", "гоу даун ин хистэри"]
+],
+"2a":[
+["Себеп болу", "cause", "каз"],
+["Құлаған шахта", "collapsed mine", "калэпст майн"],
+["Жер сілкінісі", "earthquake", "эрскуэйк"],
+["Атқылау", "erupt", "ирапт"],
+["Эвакуациялау", "evacuate", "ивэкйаэйт"],
+["Су тасқыны", "flooding", "фладинг"],
+["Орман өрті", "forest fire", "фораст файэр"],
+["Ұру, соғу", "hit", "хит"],
+["Үлкен тропикалық дауыл", "huge tropical storm", "хйудж трапикал сторм"],
+["Өмірден айырылу", "loss of life", "лос ав лайф"],
+["Көлемді, ірі", "massive", "мэсив"],
+["Шахтаның құлауы", "mine collapse", "майн калэпс"],
+["Құтқару", "rescue", "рэскйу"],
+["Вулкан атқылауы", "volcanic eruption", "валкэник ирапшан"],
+["Жер сілкінісінен кейінгі соққы", "aftershock", "эфтэршак"],
+["Билік органдары", "authorities", "асоратиз"],
+["Ось", "axis", "эксас"],
+["Өртену", "blaze", "блэйз"],
+["Құлау", "collapse", "калэпс"],
+["Батыл", "courageous", "кэрэйджас"],
+["Соқтығысу", "crash into", "крэш инту"],
+["Қалдықтар, сынықтар", "debris", "дабри"],
+["Үмітсіз", "desperate", "дэсприт"],
+["Таңғаларлықтай", "devastating", "дэвастэйтинг"],
+["Орталығы", "epicentre", "epicentre"],
+["Эвакуация", "evacuation", "ивэкйауэйшан"],
+["Шамадан тыс болу", "exceed", "иксид"],
+["Жарылыс", "explosion", "иксплоужан"],
+["Күш", "force", "форс"],
+["Алғашқы сілкініс", "foreshock", "foreshock"],
+["Бір жерге бағыт алу", "head for", "хэд фор"],
+["Құрлықтың ішкі жағы", "inland", "инлэнд"],
+["Көшкін", "landslide", "лэндслайд"],
+["Жүктелген", "loaded with", "лоудид уиз"],
+["Лай", "mud", "мад"],
+["Ядролық дағдарыс", "nuclear meltdown", "нуклиэр мэлтдаун"]
+]
+};
+
+const keys=Object.keys(data);
+let current=0;
+
+function render(){
+ const tabs=document.getElementById("tabs");
+ const words=document.getElementById("words");
+ tabs.innerHTML="";
+ words.innerHTML="";
+
+ keys.forEach((key,index)=>{
+  const b=document.createElement("button");
+  b.className="tab"+(index===current?" active":"");
+  b.textContent=key;
+  b.onclick=()=>{
+   current=index;
+   document.getElementById("search").value="";
+   render();
+  };
+  tabs.appendChild(b);
+ });
+
+ document.getElementById("section").textContent=keys[current]+" сөздері";
+
+ const q=document.getElementById("search").value.toLowerCase().trim();
+
+ data[keys[current]]
+ .filter(item=>item[0].toLowerCase().includes(q))
+ .forEach(item=>{
+  const b=document.createElement("button");
+  b.className="word";
+  b.textContent=item[0];
+  b.onclick=()=>openPopup(item[2]);
+  words.appendChild(b);
+ });
+
+ if(!words.children.length) words.textContent="Сөз табылмады";
+}
+
+function openPopup(pronunciation){
+ document.getElementById("bigTranslation").textContent=pronunciation;
+ document.getElementById("popup").classList.add("show");
+}
+
+function closePopup(){
+ document.getElementById("popup").classList.remove("show");
+}
+
+function changeTab(direction){
+ current=(current+direction+keys.length)%keys.length;
+ document.getElementById("search").value="";
+ render();
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") closePopup();
+});
+
+render();
+</script>
+</body>
+</html>
