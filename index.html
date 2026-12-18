@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -7,268 +6,358 @@
 <title>English Vocabulary</title>
 <style>
 * {box-sizing:border-box}
-body {
- margin:0;
- padding:18px;
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#17243a;
-}
+body {margin:0;padding:18px;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243a}
 .container {max-width:650px;margin:auto}
 h1{text-align:center;color:#1769aa}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-.tab{
- padding:12px 18px;border:0;border-radius:10px;
- background:white;font-weight:bold;white-space:nowrap
-}
+.tab{padding:12px 18px;border:0;border-radius:10px;background:white;font-weight:bold;white-space:nowrap}
 .tab.active{background:#1675c5;color:white}
-input{
- width:100%;padding:14px;border:1px solid #ccd5e0;
- border-radius:10px;font-size:16px;margin:10px 0
-}
+input{width:100%;padding:14px;border:1px solid #ccd5e0;border-radius:10px;font-size:16px;margin:10px 0}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.word{
- padding:16px 12px;border:1px solid #d5dce5;
- border-radius:10px;background:white;font-size:15px;
- text-align:left;cursor:pointer
-}
+.word{padding:16px 12px;border:1px solid #d5dce5;border-radius:10px;background:white;font-size:15px;text-align:left;cursor:pointer}
 .word:active{background:#dceeff}
 .navigation{display:flex;gap:10px;margin-top:20px}
-.navigation button{
- flex:1;padding:14px;border:0;border-radius:10px;
- background:#1675c5;color:white;font-size:15px
-}
-
-/* FULL SCREEN TRANSLATION */
-#popup{
- position:fixed;
- inset:0;
- z-index:9999;
- background:#ffffff;
- display:none;
- align-items:center;
- justify-content:center;
- padding:25px;
-}
+.navigation button{flex:1;padding:14px;border:0;border-radius:10px;background:#1675c5;color:white;font-size:15px}
+#popup{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;padding:25px}
 #popup.show{display:flex}
-#close{
- position:absolute;
- top:18px;
- right:20px;
- width:48px;
- height:48px;
- border:0;
- border-radius:50%;
- background:#f0f2f5;
- color:#222;
- font-size:32px;
- cursor:pointer;
-}
-#bigTranslation {
-  font-size: clamp(55px, 13vw, 100px);
-  font-weight: 900;
-  color: #1769aa;
-  text-align: center;
-  overflow-wrap: anywhere;
-  line-height: 1.2;
-  padding: 20px;
-}
-
-
+#close{position:absolute;top:18px;right:20px;width:48px;height:48px;border:0;border-radius:50%;background:#f0f2f5;color:#222;font-size:32px;cursor:pointer}
+#bigTranslation{font-size:clamp(40px,11vw,90px);font-weight:900;color:#1769aa;text-align:center;overflow-wrap:break-word;line-height:1.2;padding:20px}
 #bigPronunciation{font-size:clamp(24px,6vw,42px);font-weight:700;color:#52657d;text-align:center;margin-top:18px;line-height:1.35}
 #popupContent{width:100%;max-width:900px;text-align:center}
-#popupLabel{font-size:16px;color:#68778b;margin-bottom:8px}
+#popupLabel{display:none}
 </style>
 </head>
 <body>
-
 <div class="container">
 <h1>📚 English Vocabulary</h1>
 <p style="text-align:center">Қазақша сөзді басып, аудармасын көр!</p>
-
 <div class="tabs" id="tabs"></div>
 <input id="search" placeholder="🔎 Қазақша сөзді іздеу...">
-
 <h3 id="section">1a сөздері</h3>
 <div class="words" id="words"></div>
-
 <div class="navigation">
 <button onclick="changeTab(-1)">← Алдыңғы</button>
 <button onclick="changeTab(1)">Келесі →</button>
 </div>
 </div>
-
-<!-- Толық экран аударма -->
 <div id="popup">
 <button id="close" onclick="closePopup()">×</button>
-<div id="popupContent"><div id="popupLabel">Транскрипция</div><div id="bigTranslation"></div></div>
+<div id="popupContent"><div id="popupLabel"></div><div id="bigTranslation"></div><div id="bigPronunciation"></div></div>
 </div>
-
 <script>
 const data = {
 "1a":[
-["Бір нәрседен құралу", "be made up of", "би мэйд ап ав"],
-["Тәрбиелеу", "bring up", "бринг ап"],
-["Жасуша", "cell", "сэл"],
-["Сипаттама", "characteristic", "кэрактэристик"],
-["Хромосома", "chromosome", "кроумасоум"],
-["Пікірталас", "debate", "дабэйт"],
-["Дамыту", "develop", "дивэлап"],
-["Қызмет", "function", "фангкшан"],
-["Ген", "gene", "джин"],
-["Гендік өңдеу", "gene editing", "джин эдатинг"],
-["Мұрагер болу", "inherit", "инхэрат"],
-["Беріліп отыру", "be passed on", "би пэст ан"],
-["Алдын алу", "prevent", "привэнт"],
-["Жою", "remove", "римув"],
-["Дұрысы мен бұрысы", "rights and wrongs", "райтс анд ронгз"],
-["Триллион", "trillion", "трилйан"],
-["Туылмаған сәби", "unborn child", "анборн чайлд"]
+["Бір нәрседен құралу","be made up of","би мэйд АП ов"],
+["Тәрбиелеу","bring up","бринг АП"],
+["Жасуша","cell","сел"],
+["Сипаттама","characteristic","кәрэктэ-РИС-тик"],
+["Хромосома","chromosome","КРОУ-мэ-соум"],
+["Пікірталас","debate","ди-БЭЙТ"],
+["Дамыту","develop","ди-ВЕ-лэп"],
+["Қызмет","function","ФАНК-шэн"],
+["Ген","gene","джин"],
+["Гендік өңдеу","gene editing","джин Е-ди-тинг"],
+["Мұрагер болу","inherit","ин-ХЕ-рит"],
+["Беріліп отыру","be passed on","би ПАСТ он"],
+["Алдын алу","prevent","при-ВЕНТ"],
+["Жою","remove","ри-МУВ"],
+["Дұрысы мен бұрысы","rights and wrongs","райтс энд РОНГЗ"],
+["Триллион","trillion","ТРИЛ-йэн"],
+["Туылмаған сәби","unborn child","ан-БОН чайлд"]
 ],
 "1b":[
-["Өзгеріс", "alteration", "олтэрэйшан"],
-["Баба", "ancestor", "энсэстэр"],
-["Қан тамыры", "blood vessel", "блад вэсал"],
-["Клон", "clone", "клоун"],
-["Тәжірибелер жүргізу", "conduct experiments", "кандакт икспэрамантс"],
-["Алыс туыс", "distant relative", "дистант рэлатив"],
-["Ішкі", "domestic", "дамэстик"],
-["Тыныш, әрекетсіз", "dormant", "дормант"],
-["Эмбрион", "embryo", "эмбриоу"],
-["Эволюция", "evolution", "эвалушан"],
-["Қазу", "excavate", "экскавэйт"],
-["Генетикалық карта", "genetic map", "джанэтик мэп"],
-["Жұмыртқадан шығу", "hatch", "хэч"],
-["Әсерлі", "impressive", "импрэсив"],
-["Серпіліс жасау", "make a breakthrough", "мэйк а брэйксру"],
-["Органикалық материал", "organic material", "оргэник матириал"],
-["Палеонтолог", "palaeontologist", "palaeontologist"],
-["Қайтадан қосу", "reactivate", "риэктавэйт"],
-["Қашықтағы", "remote", "римоут"],
-["Кері өзгерту", "reverse", "ривэрс"],
-["Жандандыру", "revive", "ривайв"],
-["Бір жерді аралау", "roam", "роум"],
-["Жамбас сүйегі", "thigh bone", "сай боун"]
+["Өзгеріс","alteration","ол-тэ-РЭЙ-шэн"],
+["Баба","ancestor","ӘН-се-стэ"],
+["Қан тамыры","blood vessel","БЛАД ВЕ-сэл"],
+["Клон","clone","клоун"],
+["Тәжірибелер жүргізу","conduct experiments","кэн-ДАКТ ик-СПЕ-ри-мэнтс"],
+["Алыс туыс","distant relative","ДИС-тэнт РЕ-лэ-тив"],
+["Ішкі","domestic","дэ-МЕС-тик"],
+["Тыныш, әрекетсіз","dormant","ДО-мэнт"],
+["Эмбрион","embryo","ЕМ-бри-оу"],
+["Эволюция","evolution","и-вэ-ЛУ-шэн"],
+["Қазу","excavate","ЕК-скэ-вэйт"],
+["Генетикалық карта","genetic map","джи-НЕ-тик МӘП"],
+["Жұмыртқадан шығу","hatch","хәч"],
+["Әсерлі","impressive","им-ПРЕ-сив"],
+["Серпіліс жасау","make a breakthrough","мэйк э БРЭЙК-сру"],
+["Органикалық материал","organic material","о-ГӘ-ник мэ-ТИ-ри-эл"],
+["Палеонтолог","palaeontologist","пә-ли-он-ТО-лэ-джист"],
+["Қайтадан қосу","reactivate","ри-Ә-кти-вэйт"],
+["Қашықтағы","remote","ри-МОУТ"],
+["Кері өзгерту","reverse","ри-ВЁС"],
+["Жандандыру","revive","ри-ВАЙВ"],
+["Бір жерді аралау","roam","роум"],
+["Жамбас сүйегі","thigh bone","САЙ боун"]
 ],
 "1c":[
-["Анекдот", "anecdote", "энакдоут"],
-["Миллиард", "billion", "билйан"],
-["Ми сканерлеу", "brain scan", "брэйн скэн"],
-["Дем алу", "breathe", "бриз"],
-["Туындау, шығу", "come from", "кам фрам"],
-["Ойлап табу", "come up with", "кам ап уиз"],
-["Данышпан", "genius", "джинйас"],
-["Түсінік, ұғым", "image", "имадж"],
-["Ақыл-ой", "mental", "мэнтал"],
-["Жалған ақпарат", "misinformation", "мисинфэрмэйшан"],
-["Қате түсіну", "misunderstand", "мисандэрстэнд"],
-["Миф", "myth", "мис"],
-["Мифтерді жоққа шығарушы", "myth-buster", "мис-бастэр"],
-["Нейрон", "neuron", "нуран"],
-["Бақылау", "observe", "абзэрв"],
-["Кенеттен", "out of the blue", "аут ав за блу"],
-["Физикалық", "physical", "физикал"],
-["Қайталау", "repeat", "рипит"],
-["Ресурстар", "resources", "рисорсиз"],
-["Бөлу", "separate", "сэпэрэйт"],
-["Қиналу", "struggle", "страгал"],
-["Теория", "theory", "сири"],
-["Дауыс беру", "vote", "воут"],
-["Кең", "widely", "уайдли"]
+["Анекдот","anecdote","Ә-нек-доут"],
+["Миллиард","billion","БИЛ-йэн"],
+["Ми сканерлеу","brain scan","БРЭЙН скән"],
+["Дем алу","breathe","бриз"],
+["Туындау, шығу","come from","кам ФРОМ"],
+["Ойлап табу","come up with","кам АП уиз"],
+["Данышпан","genius","ДЖИ-ни-эс"],
+["Түсінік, ұғым","image","И-мидж"],
+["Ақыл-ой","mental","МЕН-тэл"],
+["Жалған ақпарат","misinformation","мис-ин-фэ-МЭЙ-шэн"],
+["Қате түсіну","misunderstand","мис-ан-дэ-СТӘНД"],
+["Миф","myth","мис"],
+["Мифтерді жоққа шығарушы","myth-buster","МИС бас-тэ"],
+["Нейрон","neuron","НЬЮ-рон"],
+["Бақылау","observe","эб-ЗЁВ"],
+["Кенеттен","out of the blue","аут эв зэ БЛУ"],
+["Физикалық","physical","ФИ-зи-кэл"],
+["Қайталау","repeat","ри-ПИТ"],
+["Ресурстар","resources","ри-ЗО-сиз"],
+["Бөлу","separate","СЕ-пэ-рэйт"],
+["Қиналу","struggle","СТРА-гэл"],
+["Теория","theory","СИ-э-ри"],
+["Дауыс беру","vote","воут"],
+["Кең","widely","УАЙД-ли"]
 ],
 "1d":[
-["Марапаттау", "award", "ауорд"],
-["Азамат", "citizen", "ситазан"],
-["Көрсету", "demonstrate", "дэманстрэйт"],
-["Ақыр соңында", "eventually", "ивэнчауали"],
-["Ойлап табу", "invent", "инвэнт"],
-["Өнертапқыш", "inventor", "инвэнтэр"],
-["Дәріс", "lecture", "лэкчэр"],
-["Қарапайым", "modest", "мадаст"],
-["Кеңсе қызметкері", "office clerk", "офис клэрк"],
-["Физик", "physicist", "физисист"],
-["Тану", "recognise", "рэкагнайз"]
+["Марапаттау","award","э-УОД"],
+["Азамат","citizen","СИ-ти-зэн"],
+["Көрсету","demonstrate","ДЕ-мэн-стрэйт"],
+["Ақыр соңында","eventually","и-ВЕН-чу-э-ли"],
+["Ойлап табу","invent","ин-ВЕНТ"],
+["Өнертапқыш","inventor","ин-ВЕН-тэ"],
+["Дәріс","lecture","ЛЕК-чэ"],
+["Қарапайым","modest","МО-дист"],
+["Кеңсе қызметкері","office clerk","О-фис КЛАК"],
+["Физик","physicist","ФИ-зи-сист"],
+["Тану","recognise","РЕ-кэг-найз"]
 ],
 "1e":[
-["... ретінде танылу", "be known as", "би ноун эз"],
-["Қосу", "add", "эд"],
-["Браузер", "browser", "браузэр"],
-["Есептеу", "calculate", "кэлкйалэйт"],
-["Ойлап табу, әзірлеу", "come up with sth", "кам ап уиз sth"],
-["Әдетте", "commonly", "каманли"],
-["Жаратылыс", "creation", "криэйшан"],
-["Ұрпақ", "generation", "джэнэрэйшан"],
-["Бару", "go-to", "гоу-ту"],
-["Бастапқы", "initial", "инишал"],
-["Рыцарь", "knight", "найт"],
-["Ірі, көлемді", "massive", "мэсив"],
-["Елестету", "picture", "пикчэр"],
-["Қызмет", "service", "сэрвас"],
-["Қалыпты нәрсе ретінде қабылдау", "take sth for granted", "тэйк sth фор грэнтад"],
-["Бейім болу", "tend to", "тэнд ту"]
+["... ретінде танылу","be known as","би НОУН эз"],
+["Қосу","add","әд"],
+["Браузер","browser","БРАУ-зэ"],
+["Есептеу","calculate","КӘЛ-кью-лэйт"],
+["Ойлап табу, әзірлеу","come up with sth","кам АП уиз САМ-син"],
+["Әдетте","commonly","КО-мэн-ли"],
+["Жаратылыс","creation","кри-ЭЙ-шэн"],
+["Ұрпақ","generation","дже-нэ-РЭЙ-шэн"],
+["Бару","go-to","гоу ту"],
+["Бастапқы","initial","и-НИ-шэл"],
+["Рыцарь","knight","найт"],
+["Ірі, көлемді","massive","МӘ-сив"],
+["Елестету","picture","ПИК-чэ"],
+["Қызмет","service","СЁ-вис"],
+["Қалыпты нәрсе ретінде қабылдау","take sth for granted","тэйк САМ-син фэ ГРАН-тид"],
+["Бейім болу","tend to","ТЕНД ту"]
 ],
 "1f":[
-["Калорияны тұтыну", "calorie intake", "кэлэри интэйк"],
-["Ажырату", "distinguish", "дистинггуиш"],
-["Әсеріне ұшырау", "exposure", "икспоужэр"],
-["Фактор", "factor", "фэктэр"],
-["Жыныс", "gender", "джэндэр"],
-["Генетикалық", "genetically", "джанэтикли"],
-["Мұрагерлік", "inherited", "инхэратид"],
-["Ана тілі", "native language", "нэйтив лэнггуадж"],
-["Ұрпақ", "offspring", "офспринг"],
-["Берілу", "pass down", "пэс даун"],
-["Ішінара", "partly", "партли"],
-["Ажырату", "tell apart", "тэл апарт"],
-["Белгі, ерекшелік", "trait", "трэйт"]
+["Калорияны тұтыну","calorie intake","КӘ-лэ-ри ИН-тэйк"],
+["Ажырату","distinguish","ди-СТИНГ-гуиш"],
+["Әсеріне ұшырау","exposure","ик-СПОУ-жэ"],
+["Фактор","factor","ФӘК-тэ"],
+["Жыныс","gender","ДЖЕН-дэ"],
+["Генетикалық","genetically","джи-НЕ-ти-кли"],
+["Мұрагерлік","inherited","ин-ХЕ-ри-тид"],
+["Ана тілі","native language","НЭЙ-тив ЛӘНГ-гуидж"],
+["Ұрпақ","offspring","ОФ-спринг"],
+["Берілу","pass down","пас ДАУН"],
+["Ішінара","partly","ПАТ-ли"],
+["Ажырату","tell apart","тел э-ПАТ"],
+["Белгі, ерекшелік","trait","трэйт"]
 ],
 "Language in Use 1":[
-["Шақыру", "bring about", "бринг абаут"],
-["Өмірге қайтару", "bring back to life", "бринг бэк ту лайф"],
-["Айрықша баса айту", "bring out", "бринг аут"],
-["Тәрбиелеу", "bring up", "бринг ап"],
-["Соқтығысу", "come across", "кам акрос"],
-["Науқастанып қалу", "come down with", "кам даун уиз"],
-["Ойлап шығару", "come up with", "кам ап уиз"],
-["Тарихта қалу", "go down in history", "гоу даун ин хистэри"]
+["Шақыру","bring about","бринг э-БАУТ"],
+["Өмірге қайтару","bring back to life","бринг бәк ту ЛАЙФ"],
+["Айрықша баса айту","bring out","бринг АУТ"],
+["Тәрбиелеу","bring up","бринг АП"],
+["Соқтығысу","come across","кам э-КРОС"],
+["Науқастанып қалу","come down with","кам ДАУН уиз"],
+["Ойлап шығару","come up with","кам АП уиз"],
+["Тарихта қалу","go down in history","гоу даун ин ХИС-тэ-ри"]
 ],
 "2a":[
-["Себеп болу", "cause", "каз"],
-["Құлаған шахта", "collapsed mine", "калэпст майн"],
-["Жер сілкінісі", "earthquake", "эрскуэйк"],
-["Атқылау", "erupt", "ирапт"],
-["Эвакуациялау", "evacuate", "ивэкйаэйт"],
-["Су тасқыны", "flooding", "фладинг"],
-["Орман өрті", "forest fire", "фораст файэр"],
-["Ұру, соғу", "hit", "хит"],
-["Үлкен тропикалық дауыл", "huge tropical storm", "хйудж трапикал сторм"],
-["Өмірден айырылу", "loss of life", "лос ав лайф"],
-["Көлемді, ірі", "massive", "мэсив"],
-["Шахтаның құлауы", "mine collapse", "майн калэпс"],
-["Құтқару", "rescue", "рэскйу"],
-["Вулкан атқылауы", "volcanic eruption", "валкэник ирапшан"],
-["Жер сілкінісінен кейінгі соққы", "aftershock", "эфтэршак"],
-["Билік органдары", "authorities", "асоратиз"],
-["Ось", "axis", "эксас"],
-["Өртену", "blaze", "блэйз"],
-["Құлау", "collapse", "калэпс"],
-["Батыл", "courageous", "кэрэйджас"],
-["Соқтығысу", "crash into", "крэш инту"],
-["Қалдықтар, сынықтар", "debris", "дабри"],
-["Үмітсіз", "desperate", "дэсприт"],
-["Таңғаларлықтай", "devastating", "дэвастэйтинг"],
-["Орталығы", "epicentre", "epicentre"],
-["Эвакуация", "evacuation", "ивэкйауэйшан"],
-["Шамадан тыс болу", "exceed", "иксид"],
-["Жарылыс", "explosion", "иксплоужан"],
-["Күш", "force", "форс"],
-["Алғашқы сілкініс", "foreshock", "foreshock"],
-["Бір жерге бағыт алу", "head for", "хэд фор"],
-["Құрлықтың ішкі жағы", "inland", "инлэнд"],
-["Көшкін", "landslide", "лэндслайд"],
-["Жүктелген", "loaded with", "лоудид уиз"],
-["Лай", "mud", "мад"],
-["Ядролық дағдарыс", "nuclear meltdown", "нуклиэр мэлтдаун"]
+["Себеп болу","cause","коз"],
+["Құлаған шахта","collapsed mine","кэ-ЛӘПСТ майн"],
+["Жер сілкінісі","earthquake","ЁС-куэйк"],
+["Атқылау","erupt","и-РАПТ"],
+["Эвакуациялау","evacuate","и-ВӘ-кью-эйт"],
+["Су тасқыны","flooding","ФЛА-динг"],
+["Орман өрті","forest fire","ФО-рист ФАЙ-э"],
+["Ұру, соғу","hit","хит"],
+["Үлкен тропикалық дауыл","huge tropical storm","хьюдж ТРО-пи-кэл СТОМ"],
+["Өмірден айырылу","loss of life","лос эв ЛАЙФ"],
+["Көлемді, ірі","massive","МӘ-сив"],
+["Шахтаның құлауы","mine collapse","майн кэ-ЛӘПС"],
+["Құтқару","rescue","РЕС-кью"],
+["Вулкан атқылауы","volcanic eruption","вол-КӘ-ник и-РАП-шэн"],
+["Жер сілкінісінен кейінгі соққы","aftershock","АФ-тэ-шок"],
+["Билік органдары","authorities","о-СО-ри-тиз"],
+["Ось","axis","ӘК-сис"],
+["Өртену","blaze","блэйз"],
+["Құлау","collapse","кэ-ЛӘПС"],
+["Батыл","courageous","кэ-РЭЙ-джэс"],
+["Соқтығысу","crash into","крәш ИН-ту"],
+["Қалдықтар, сынықтар","debris","ДЕ-бри"],
+["Үмітсіз","desperate","ДЕС-пэ-рэт"],
+["Таңғаларлықтай","devastating","ДЕ-вэ-стэй-тинг"],
+["Орталығы","epicentre","Е-пи-сен-тэ"],
+["Эвакуация","evacuation","и-вә-кью-ЭЙ-шэн"],
+["Шамадан тыс болу","exceed","ик-СИД"],
+["Жарылыс","explosion","ик-СПЛОУ-жэн"],
+["Күш","force","фос"],
+["Алғашқы сілкініс","foreshock","ФО-шок"],
+["Бір жерге бағыт алу","head for","ХЕД фо"],
+["Құрлықтың ішкі жағы","inland","ИН-лэнд"],
+["Көшкін","landslide","ЛӘНД-слайд"],
+["Жүктелген","loaded with","ЛОУ-дид уиз"],
+["Лай","mud","мад"],
+["Ядролық дағдарыс","nuclear meltdown","НЬЮ-клиэ МЕЛТ-даун"],
+["Бағана","pylon","ПАЙ-лэн"],
+["Құтқарушы","relief worker","ри-ЛИФ УЁ-кэ"],
+["Бұзу","rip apart","рип э-ПАТ"],
+["Басып өту","roll across","роул э-КРОС"],
+["Сілку","shake","шэйк"],
+["Құлау, ұру","slam into","слӘм ИН-ту"],
+["Соққы жасау","strike","страйк"],
+["Күресу","struggle","СТРА-гэл"],
+["Сырып алып кету","sweep away","суип э-УЭЙ"],
+["Техник-механик","technician","тек-НИ-шэн"],
+["Ескерту","warning","УО-нинг"]
+],
+"2b":[
+["Қар көшкіні","avalanche","Ә-вэ-ланч"],
+["Бөгет, дамба","dam","дәм"],
+["Құтқару тобы","emergency team","и-МЁ-джэн-си ТИМ"],
+["Экологиялық апат","environmental disaster","ин-вай-рэн-МЕН-тэл ди-ЗА-стэ"],
+["Эвакуациялау","evacuate","и-ВӘ-кью-эйт"],
+["Зауыт жарылысы","factory explosion","ФӘК-тэ-ри ик-СПЛОУ-жэн"],
+["Су тасқыны","flood","флад"],
+["Қатты дауыл","freak storm","ФРИК СТОМ"],
+["Жер көшкіні","landslide","ЛӘНД-слайд"],
+["Көшкін","mudslide","МАД-слайд"],
+["Ұшақ апаты","plane crash","плэйн КРӘШ"],
+["Теміржол апаты","rail accident","рэйл ӘК-си-дэнт"],
+["Өзеннің арнасынан тасуы","river burst its banks","РИ-вэ бёст итс БӘНКС"],
+["Жол апаты","road accident","роуд ӘК-си-дэнт"],
+["Қатты дауыл","severe storm","си-ВИЭ СТОМ"],
+["Цунами","tsunami","цу-НА-ми"],
+["Соғыс","war","уо"]
+],
+"2c":[
+["Төтенше жағдайға арналған сөмке","emergency kit","и-МЁ-джэн-си КИТ"],
+["Кенет су тасқыны","flash flood","фләш ФЛАД"],
+["Су тасқынынан қорғайтын бөгет","flood barrier","флад БӘ-ри-э"],
+["Су тасқынынан қорғаныс","flood defence","флад ди-ФЕНС"],
+["Таяз, терең емес","shallow","ШӘ-лоу"]
+],
+"2d":[
+["Шарықтау шегі","climax","КЛАЙ-мәкс"],
+["Қауіпті түрде","dangerously","ДЭЙН-джэ-рэс-ли"],
+["Құлақ тұндыратын","deafening","ДЕ-фэ-нинг"],
+["Бас кейіпкер","main character","мэйн КӘ-рэк-тэ"],
+["Өзіне тарту","pull into","пул ИН-ту"],
+["Жеңілдік сезінген","relieved","ри-ЛИВД"],
+["Тербету, тербелу","rock","рок"],
+["Тығырықтан шығу","save the day","сэйв зэ ДЭЙ"],
+["Шыңғырған дауыс","screech","скрич"],
+["Шыңғырған","screeching","СКРИ-чинг"],
+["Жылдамдату","speed up","спид АП"],
+["Паровоз","steam train","стим ТРЭЙН"],
+["Қатты қорыққан","terrified","ТЕ-ри-файд"],
+["Күн күркіреуі","thunder","САН-дэ"],
+["Қатты, күшпен","violently","ВАЙ-э-лэнт-ли"]
+],
+"2e":[
+["Әскери инженер","army engineer","А-ми ен-джи-НИЭ"],
+["Теңіз деңгейінен төмен","below sea level","би-ЛОУ си ЛЕ-вэл"],
+["Қауіпте болу","be under threat","би АН-дэ СРЕТ"],
+["Жағаға шығу","come ashore","кам э-ШО"],
+["Хабарлау, жариялау","declare","ди-КЛЕЭ"],
+["Үмітсіз","desperate","ДЕС-пэ-рэт"],
+["Авариялық қызмет","emergency services","и-МЁ-джэн-си СЁ-ви-сиз"],
+["Эвакуациялау","evacuate","и-ВӘ-кью-эйт"],
+["Дауылдың көзі","eye of the storm","ай эв зэ СТОМ"],
+["Жағадағы су бөгеті","levee","ЛЕ-ви"],
+["Тонау","looting","ЛУ-тинг"],
+["Сорғымен тартып шығару","pump","памп"],
+["Қайта құру","rebuild","ри-БИЛД"],
+["Тұрғын","resident","РЕ-зи-дэнт"],
+["Баяу қалпына келу","slow recovery","слоу ри-КА-вэ-ри"],
+["Күл-талқан ету","smash","смәш"],
+["Төтенше жағдай","state of emergency","стэйт эв и-МЁ-джэн-си"],
+["Дауыл әсерінен су деңгейінің көтерілуі","storm surge","СТОМ СЁДЖ"],
+["Нығайту","strengthen","СТРЕН-сэн"],
+["Қиындықты еңсеру үшін күресу","struggle to cope","СТРА-гэл ту КОУП"],
+["Әскери адамдар","the military","зэ МИ-ли-тэ-ри"],
+["Қатігездік","violence","ВАЙ-э-лэнс"]
+],
+"2f":[
+["Елдің ішкі жағына кіру","come inland","кам ИН-лэнд"],
+["Экожүйе","ecosystem","И-коу-сис-тэм"],
+["Жылдам толқын","fast tide","фаст ТАЙД"],
+["Жарылу сызығы","fault line","ФОЛТ лайн"],
+["Тегістеу","flatten","ФЛӘ-тэн"],
+["Күш қолдану","force","фос"],
+["Әсер","impact","ИМ-пәкт"],
+["Бастапқы","initial","и-НИ-шэл"],
+["Өз жолында","in its path","ин итс ПАС"],
+["Өмірден айырылу","loss of life","лос эв ЛАЙФ"],
+["Үлкенірек көлемде","on a larger scale","он э ЛА-джэ СКЭЙЛ"],
+["Сыртқа","outwards","АУТ-уэдз"],
+["Жұмыр тас","pebble","ПЕ-бэл"],
+["Толқындану","ripple","РИ-пэл"],
+["Жаға","shore","шо"],
+["Сырғанау","slide","слайд"],
+["Жылдамдық","speed","спид"],
+["Тектоникалық плита","tectonic plate","тек-ТО-ник ПЛЭЙТ"],
+["Үлкен зақым","tremendous damage","три-МЕН-дэс ДӘ-мидж"],
+["Теңіз түбіндегі көшкін","undersea landslide","АН-дэ-си ЛӘНД-слайд"],
+["Жанартау атқылауы","volcanic eruption","вол-КӘ-ник и-РАП-шэн"]
+],
+"Language in Use 2":[
+["Артқа шегіну","back away","бәк э-УЭЙ"],
+["Берілу, жеңілісті мойындау","back down","бәк ДАУН"],
+["Айнып қалу","back out","бәк АУТ"],
+["Резервтік көшірме жасау","back up","бәк АП"],
+["Қолдау","back somebody up","бәк САМ-бэ-ди АП"],
+["Қайта хабарласу","call somebody back","кол САМ-бэ-ди БӘК"],
+["Болдырмау","call off","кол ОФ"],
+["Жалғастыру","carry on","КӘ-ри ОН"],
+["Орындау","carry out","КӘ-ри АУТ"],
+["Жүргізу","conduct","кэн-ДАКТ"],
+["Қауіпсіздік жаттығуы","safety drill","СЭЙФ-ти дрил"],
+["Тірі қалу","stay alive","стэй э-ЛАЙВ"],
+["Ойландыратын","thought-provoking","СОТ прэ-ВОУ-кинг"]
+],
+"3a":[
+["Киім матасы","fabric","ФӘ-брик"],
+["Металл","metal","МЕ-тэл"],
+["Шыны","glass","глас"],
+["Ағаш","wood","вуд"],
+["Пластик","plastic","ПЛӘ-стик"],
+["Аудитория, көрермендер","audience","О-ди-энс"],
+["Таңғыш","bandage","БӘН-дидж"],
+["Кабина","booth","буз"],
+["Картридж","cartridge","КА-тридж"],
+["Тоқыма материалдарын әзірлеу","develop textiles","ди-ВЕ-лэп ТЕК-стайлз"],
+["Еру","dissolve","ди-ЗОЛВ"],
+["Кіріп шығу","drop in","дроп ИН"],
+["Бірден кебу","dry instantly","драй ИН-стэнт-ли"],
+["Шексіз мүмкіндіктер","endless possibilities","ЕНД-лэс по-си-БИ-ли-тиз"],
+["Толық жұмыс істейтін","fully-functional","ФУ-ли ФАНК-шэ-нэл"],
+["Киім, киім-кешек","garment","ГА-мэнт"],
+["Электр қуатын өндіру","generate electricity","ДЖЕ-нэ-рэйт и-лек-ТРИ-си-ти"],
+["Сатылымға түсу","go on sale","гоу он СЭЙЛ"],
+["Ойынға толық ену әсері","immersive gameplay","и-МЁ-сив ГЭЙМ-плэй"],
+["Жеңілірек","lighter","ЛАЙ-тэ"],
+["Жеңіл","lightweight","ЛАЙТ-уэйт"],
+["Зерттеу","look into","лук ИН-ту"],
+["Өте ұсақ талшық","minute fibre","май-НЬЮТ ФАЙ-бэ"],
+["Дене дайындығын бақылау","monitor fitness","МО-ни-тэ ФИТ-нэс"],
+["Құрастыру қажет емес","no assembly required","ноу э-СЕМ-бли ри-КУАЙ-эд"],
+["Тері трансплантаты","skin graft","скин ГРАФТ"],
+["Бүркіп жағылатын мата","spray-on fabric","СПРЭЙ-он ФӘ-брик"],
+["Хирург","surgeon","СЁ-джэн"],
+["Келесі деңгейге көтеру","take sth to the next level","тэйк САМ-син ту зэ НЕКСТ ЛЕ-вэл"],
+["Сән қалыптастырушы","trendsetter","ТРЕНД-се-тэ"],
+["Айналу, түрлену","turn into","тён ИН-ту"]
 ]
 };
 
@@ -280,58 +369,41 @@ function render(){
  const words=document.getElementById("words");
  tabs.innerHTML="";
  words.innerHTML="";
-
  keys.forEach((key,index)=>{
   const b=document.createElement("button");
   b.className="tab"+(index===current?" active":"");
   b.textContent=key;
-  b.onclick=()=>{
-   current=index;
-   document.getElementById("search").value="";
-   render();
-  };
+  b.onclick=()=>{current=index;document.getElementById("search").value="";render();};
   tabs.appendChild(b);
  });
-
  document.getElementById("section").textContent=keys[current]+" сөздері";
-
  const q=document.getElementById("search").value.toLowerCase().trim();
-
  data[keys[current]]
  .filter(item=>item[0].toLowerCase().includes(q))
  .forEach(item=>{
   const b=document.createElement("button");
   b.className="word";
   b.textContent=item[0];
-  b.onclick=()=>openPopup(item[2]);
+  b.onclick=()=>openPopup(item[1],item[2],item[0]);
   words.appendChild(b);
  });
-
  if(!words.children.length) words.textContent="Сөз табылмады";
 }
-
-function openPopup(pronunciation){
- document.getElementById("bigTranslation").textContent=pronunciation;
+function openPopup(english, pronunciation, kazakh){
+ document.getElementById("bigTranslation").textContent=pronunciation || "";
+ document.getElementById("bigPronunciation").textContent="";
  document.getElementById("popup").classList.add("show");
 }
-
-function closePopup(){
- document.getElementById("popup").classList.remove("show");
-}
-
+function closePopup(){document.getElementById("popup").classList.remove("show");}
 function changeTab(direction){
  current=(current+direction+keys.length)%keys.length;
  document.getElementById("search").value="";
  render();
 }
-
 document.getElementById("search").addEventListener("input",render);
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape") closePopup();
-});
-
+document.addEventListener("keydown",e=>{if(e.key==="Escape") closePopup();});
 render();
 </script>
 </body>
-</html>
+ </html>
+ 
